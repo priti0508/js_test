@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<form onsubmit="return login()">
+  Email: <input type="text" id="email"><br>
+  Password: <input type="password" id="pass"><br>
+  <button type="submit">Login</button>
+</form>
+
+<script>
+function login() {
+  let email = document.getElementById("email").value;
+  let pass = document.getElementById("pass").value;
+
+  let savedEmail = localStorage.getItem("email");
+  let savedPass = localStorage.getItem("password");
+
+  if (email === savedEmail && pass === savedPass) {
+    alert("Login Successful");
+  } else {
+    alert("Invalid");
+  }
+  return false;
+}
+</script>
+
+</body>
+</html>

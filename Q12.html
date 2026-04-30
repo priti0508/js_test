@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<form onsubmit="return validate()">
+  Name: <input type="text" id="name"><br>
+  Email: <input type="text" id="email"><br>
+  Password: <input type="password" id="pass"><br>
+  <button type="submit">Register</button>
+</form>
+
+<script>
+function validate() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let pass = document.getElementById("pass").value;
+
+  let nameCheck = /^[A-Za-z]+$/;
+  let emailCheck = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!nameCheck.test(name)) {
+    alert("Invalid Name");
+    return false;
+  }
+
+  if (!emailCheck.test(email)) {
+    alert("Invalid Email");
+    return false;
+  }
+
+  if (pass.length < 8) {
+    alert("Password must be 8 characters");
+    return false;
+  }
+
+  return true;
+}
+</script>
+
+</body>
+</html>
